@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== Navbar Scroll =====
     const navbar = document.getElementById('navbar');
     const backToTop = document.getElementById('backToTop');
-    
+
     const handleScroll = () => {
         const scrollY = window.scrollY;
         navbar.classList.toggle('scrolled', scrollY > 80);
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== Mobile Navigation =====
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
-    
+
     navToggle.addEventListener('click', () => {
         navToggle.classList.toggle('active');
         navLinks.classList.toggle('active');
@@ -67,13 +67,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = parseInt(el.getAttribute('data-target'));
         const duration = 2000;
         const startTime = performance.now();
-        
+
         const update = (currentTime) => {
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
             const current = Math.floor(eased * target);
-            
+
             el.textContent = current.toLocaleString();
             if (progress < 1) requestAnimationFrame(update);
             else el.textContent = target.toLocaleString();
@@ -83,12 +83,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== Scroll Reveal & Counter Triggers =====
     const observerOptions = { threshold: 0.2, rootMargin: '0px 0px -50px 0px' };
-    
+
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                
+
                 // Trigger counters
                 entry.target.querySelectorAll('[data-target]').forEach(counter => {
                     if (!counter.dataset.animated) {
@@ -96,12 +96,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         animateCounter(counter);
                     }
                 });
-                
+
                 // Trigger stat bars
                 entry.target.querySelectorAll('.stat-bar-fill').forEach(bar => {
                     setTimeout(() => bar.classList.add('animated'), 300);
                 });
-                
+
                 // Trigger progress bars
                 entry.target.querySelectorAll('.progress-fill').forEach(bar => {
                     setTimeout(() => bar.classList.add('animated'), 300);
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
 
     // Add reveal class to sections
-    document.querySelectorAll('.section-header, .about-card, .focus-card, .stat-card, .project-card, .involve-card, .team-card, .news-card, .contact-info-card, .objective-item').forEach(el => {
+    document.querySelectorAll('.section-header, .about-card, .focus-card, .stat-card, .project-card, .involve-card, .team-card, .news-card, .contact-info-card, .objective-item, .future-card').forEach(el => {
         el.classList.add('reveal');
         revealObserver.observe(el);
     });
@@ -129,9 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            
+
             const filter = btn.dataset.filter;
-            
+
             projectCards.forEach(card => {
                 if (filter === 'all' || card.dataset.category === filter) {
                     card.classList.remove('hidden');
@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dotsContainer = document.getElementById('testimonialDots');
     const prevBtn = document.getElementById('prevTestimonial');
     const nextBtn = document.getElementById('nextTestimonial');
-    
+
     if (track) {
         const slides = track.children;
         let currentSlide = 0;
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Auto-play
         let autoPlay = setInterval(() => goToSlide((currentSlide + 1) % totalSlides), 5000);
-        
+
         track.closest('.testimonials-slider').addEventListener('mouseenter', () => clearInterval(autoPlay));
         track.closest('.testimonials-slider').addEventListener('mouseleave', () => {
             autoPlay = setInterval(() => goToSlide((currentSlide + 1) % totalSlides), 5000);
@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (newsletterForm) {
         newsletterForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            showModal('Subscribed!', 'You\'ve been added to our newsletter. Welcome to the TreeLife community!');
+            showModal('Subscribed!', 'You\'ve been added to our newsletter. Welcome to the TreeLife Initiative community!');
             newsletterForm.reset();
         });
     }
@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== Smooth Scroll for anchor links =====
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+        anchor.addEventListener('click', function (e) {
             const target = document.querySelector(this.getAttribute('href'));
             if (target) {
                 e.preventDefault();
@@ -297,14 +297,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== Active nav link on scroll =====
     const sections = document.querySelectorAll('section[id]');
     const navLinksAll = document.querySelectorAll('.nav-link:not(.nav-cta)');
-    
+
     const highlightNav = () => {
         const scrollPos = window.scrollY + 150;
         sections.forEach(section => {
             const top = section.offsetTop;
             const height = section.offsetHeight;
             const id = section.getAttribute('id');
-            
+
             if (scrollPos >= top && scrollPos < top + height) {
                 navLinksAll.forEach(link => {
                     link.classList.remove('active-link');
